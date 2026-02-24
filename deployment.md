@@ -38,16 +38,3 @@
 | **RAM** | 1 GB | 2 GB |
 | **Диск** | 10 GB | 20 GB SSD |
 | **Версия** | 14+ | 15+ |
-
-3.4. Запуск приложения
-Прямой запуск JAR
-bash
-# С переменными окружения
-java -jar target/teamwork-0.0.1-SNAPSHOT.jar
-
-# С параметрами командной строки
-java -Dserver.port=8080 \
-     -Dspring.datasource.dynamic-rules.url=jdbc:postgresql://localhost:5432/rules_db \
-     -Dspring.datasource.dynamic-rules.username=app_user \
-     -Dspring.datasource.dynamic-rules.password=secure_password \
-     -jar target/teamwork-0.0.1-SNAPSHOT.jar
