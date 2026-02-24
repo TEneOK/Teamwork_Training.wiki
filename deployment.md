@@ -39,29 +39,35 @@
 | **Диск** | 10 GB | 20 GB SSD |
 | **Версия** | 14+ | 15+ |
 
-2.2. Программные зависимости
-Необходимое ПО на сервере приложений
-bash
-# Обязательно
-- Java 17 (OpenJDK)
-- Maven 3.8+ (для сборки)
-- PostgreSQL клиент (опционально)
+### 2.2. Программные зависимости
 
-# Команда установки на Ubuntu
+#### Необходимое ПО на сервере приложений
+
+| Компонент | Версия | Назначение |
+|:----------|:-------|:-----------|
+| **Java** | 17 (OpenJDK) | Среда выполнения приложения |
+| **Maven** | 3.8+ | Сборка проекта (опционально на production) |
+| **PostgreSQL клиент** | - | Диагностика БД (опционально) |
+
+**Команда установки на Ubuntu:**
+```bash
 sudo apt update
 sudo apt install openjdk-17-jdk maven postgresql-client -y
+Проверка версий:
 
-# Проверка версий
+bash
 java -version
 mvn -version
 Требуемые переменные окружения
+Обязательные переменные:
+
 bash
-# Обязательные переменные
 export SERVER_PORT=8080
 export SPRING_DATASOURCE_DYNAMIC-RULES_URL=jdbc:postgresql://localhost:5432/rules_db
 export SPRING_DATASOURCE_DYNAMIC-RULES_USERNAME=app_user
 export SPRING_DATASOURCE_DYNAMIC-RULES_PASSWORD=secure_password
+Опциональные переменные:
 
-# Опциональные
+bash
 export APPLICATION_RECOMMENDATIONS-DB_URL=jdbc:h2:file:./data/recommendations;MODE=PostgreSQL
 export LOGGING_LEVEL_ORG_SKYPRO=DEBUG
